@@ -1,4 +1,3 @@
-# Lab02
 * Link to [Lab02](https://docs.google.com/document/d/1gS9kXPXjclvNqM-MEO2tTfJi_n8D4Hnp9uOMcqDf_I8/edit#heading=h.2ijma45asmp2)
 * Setting up a DNS server. Your [[OpnSense]] FW and wk01 should be set up already.
 * In server manager, go to Local Server and set the Ethernet0 settings, time, and then click yes when prompted for the Discovery option
