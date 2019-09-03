@@ -3,7 +3,7 @@
 * Setting up a DNS server. Your [[OpnSense]] FW and wk01 should be set up already.
 * In server manager, go to Local Server and set the Ethernet0 settings, time, and then click yes when prompted for the Discovery option
 * Rename computer to ad01-aaronleach (or whatever you need it to be) and restart
-* Make sure your computer name is correct and that you can ping google.com in powershell
+* Make sure your computer name is correct and that you can ping google.com in PowerShell
 *Install the ADDS role
     * Manage, Add Roles and Features, Active Directory Domain Services, Add Features, Restart destination server, yes
 *
