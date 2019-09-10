@@ -1,1 +1,0 @@
-* Starting on setting up a DNS Server
