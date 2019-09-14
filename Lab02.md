@@ -5,3 +5,4 @@
 * Make sure your computer name is correct and that you can ping google.com in PowerShell
 * Install the ADDS role
     * Manage, Add Roles and Features, Active Directory Domain Services, Add Features, Restart destination server, yes
+* Promote the DNS Server [[DNS Promotion]]
