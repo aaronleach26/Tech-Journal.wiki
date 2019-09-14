@@ -6,3 +6,4 @@
 * Install the ADDS role
     * Manage, Add Roles and Features, Active Directory Domain Services, Add Features, Restart destination server, yes
 * Promote the DNS Server [[DNS Promotion]]
+* Create [[A and PTR Records]]
