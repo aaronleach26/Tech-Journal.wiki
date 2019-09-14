@@ -1,12 +1,12 @@
-* Log off and login to wks01 again as a named domain admin user, install Wireshark on WKS01.
+* Log into wk01 as a domain admin and open up Wireshark
 
-* Capture DNS Traffic
-* Open Wireshark
-* Open an elevated command prompt on wks01 (right click over Command Prompt or Powershell App)
+* The goal is to capture DNS traffic
+* Open up Wireshark
+* Open command prompt or powershell on wks01 as an admin
 
-* Release any Cached DNS records
+* use ipconfig /flushdns to flush any DNS cache
 
-* Begin a Capture in WIreshark on Ethernet0 
-* Use Case 1:  Ping a non existent site (yourname_abc.edu)
-* Use Case 2:  Ping an existing local site (fw01-yourname)
-* Use Case 3:  Ping an existing remote site (champlain.edu)
+* Start a Wireshark catpture on Eth0
+* Case 1 - Ping a non-existent site
+* Case 2 - Ping an existing local site (fw01-yourname)
+* Case 3 - Ping an existing remote site (champlain.edu)
