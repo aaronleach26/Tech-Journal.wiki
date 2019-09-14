@@ -7,3 +7,6 @@
     * Manage, Add Roles and Features, Active Directory Domain Services, Add Features, Restart destination server, yes
 * Promote the DNS Server [[DNS Promotion]]
 * Create [[A and PTR Records]]
+* Add the named domain users (aaron.leach and aaron.leach-adm)
+* Set wks01's DNS to ad01's address
+* Go to name the computer and make sure it is wks01-aaron and then add aaron as the domain then restart
