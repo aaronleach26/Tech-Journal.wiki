@@ -1,4 +1,4 @@
 # Firewalls
 * [[OpnSense]]
 # DNS Server
-* [[DNS Promotion]]
+* [[DNS Premotion]]
