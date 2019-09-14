@@ -10,3 +10,4 @@
 * Case 1 - Ping a non-existent site
 * Case 2 - Ping an existing local site (fw01-yourname)
 * Case 3 - Ping an existing remote site (champlain.edu)
+* Save the capture
