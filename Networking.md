@@ -4,4 +4,4 @@
 * [[DNS Promotion]]
 * [[A and PTR Records]]
 # DHCP Server
-* Installing PuTTY
+* [[Installing PuTTY]]
