@@ -1,4 +1,4 @@
-*** "List five common Linux directories and briefly state their purpose?"**
+** * "List five common Linux directories and briefly state their purpose?"**
 * Normal text?
 
 *** "Which command would you use to change directories to /etc/sysconfig/network-scripts/?  Provide a screenshot of the command and a listing of the contents of that directory."**
