@@ -1,4 +1,4 @@
-#Labs
+# Labs
 * Follow the labs in order ([[Lab01]], [[Lab02]], [[Lab03]], [[Lab04]], [[Lab05]])
 * If you need them here are the [[Linux File Permissions]] and [[Securing SSH]] labs
 # Tips:
