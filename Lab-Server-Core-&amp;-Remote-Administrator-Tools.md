@@ -11,4 +11,4 @@ DNS = 10.0.5.6
 * Once it reboots, login in using your domain admin creds (aaron.leach-adm) and Sign in to: aaron.local
 * On FS01 enter _netsh advfirewall firewall set rule group=”Remote File Server Resource Manager Management” new enable=yes_ to open the firewall for managing the File Server
 * Connect to FS01 on AD by using File Server Resource Manager
-* 
+* Then [[Creating a Group Policy to Map]]
