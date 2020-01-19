@@ -2,4 +2,4 @@
 * Link to [[SYS255-F19]] that goes over most of the material
 # Steps
 * First, set up your pfSense firewall. Link to OpnSense firewall setup tech journal -- [[Lab01]]
-* Next, 
+* Next, set up your work station. Link to 
