@@ -19,6 +19,6 @@ access myROGroup "" any noauth exact all none none"
 * You should now be able to use _snmp -Os -c [community string] -v2c [target hostname] | wc -l_ to see how many lines the snmp query will return
 * To run a tcpdump on the snmp service and listen in use _sudo tcpdump -i ens192 port 161 -c10 -AAA_
 # Terms or Topics
-* Blah
-* Blah
-* Blah
+* Log Centric systems
+* Management Information Base
+* SNMP Trap/Inform
