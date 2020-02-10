@@ -1,0 +1,1 @@
+Link to [Nagios Core Documentation](https://docs.google.com/document/d/10JCkGF_Rgg0CCxIbW9vhny9z8SUgt6YWap2txI6UBRk/edit)
