@@ -9,3 +9,4 @@
 * Use root to add aaron.leach-adm to the wheel group
 * Then to add a dashboard to cockpit on CentOs use _yum install -y cockpit-dashboard_ and start that service.
 * From the dashboard on the web interface you can add any other servers you want to manage as long as they are in your known hosts for ssh
+# 
