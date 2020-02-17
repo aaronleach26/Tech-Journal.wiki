@@ -55,3 +55,4 @@ volumes:
 * Run _docker-compose up -d_ and if your config file is not working it will tell you
 * Open up port 8000 on the firewall
 * Log into Wordpress through the web from another machine like mgmt01 or wks01 and follow the instructions to make your website
+`cofiwnsjbsknfvbsnk`
