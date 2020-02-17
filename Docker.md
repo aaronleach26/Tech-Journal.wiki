@@ -22,7 +22,7 @@
 * You should be able to access docker through the web on mgmt01 or wks01
 # Setting up Wordpress
 * Make a directory with a file docker-compose.yml in it
-* In the file put """
+* In the file put 
 version: '3.3'
 
 services:
@@ -51,7 +51,8 @@ services:
        WORDPRESS_DB_NAME: wordpress
 volumes:
     db_data: {}
-"""
+
+
 * Run _docker-compose up -d_ and if your config file is not working it will tell you
 * Open up port 8000 on the firewall
 * Log into Wordpress through the web from another machine like mgmt01 or wks01 and follow the instructions to make your website
