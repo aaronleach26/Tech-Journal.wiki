@@ -1,4 +1,4 @@
-# Set up box
+# Set up Box
 * Link to [Docker Lab](https://docs.google.com/document/d/131vVx84XJg8XBluscMAXkxtUtanpps6vhLVJliQcFPY/edit?usp=sharing)
 * Setup and network the box - docker01-aaron and 10.0.5.12
 * Make sure you use _adduser_ and not _useradd_ also the sudoer group is "sudo"
@@ -54,4 +54,4 @@ volumes:
 """
 * Run _docker-compose up -d_ and if your config file is not working it will tell you
 * Open up port 8000 ont he firewall
-* Log into Wordpress through the web from another machine liek mgmt02 or wks01 and follow the instauctions to make your website
+* Log into Wordpress through the web from another machine like mgmt02 or wks01 and follow the instructions to make your website
