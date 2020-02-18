@@ -1,6 +1,7 @@
-* You must have a web server with PHP installed
-* Download the source code and copy the directory kanboard where you want
-* Check if the directory data is writeable by the web server user
-* With your browser go to http://yourpersonalserver/kanboard
-* The default login/password for kanboard is is admin/admin
-* Tip: Change the password
+# Installing Kanboard
+* Make a directory labeled kanboard with a file docker-compose.yml in it
+* Have the file formatted like [docker-compose.yml](https://github.com/aaronleach26/Tech-Journal/blob/master/docker-compose.yml)
+* Run docker-compose up -d to start the 
+* Open up port 8000 on the firewall
+* Access through the web interface of 10.0.5.12
+* Username and Password are admin/admin
