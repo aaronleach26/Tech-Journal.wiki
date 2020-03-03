@@ -1,7 +1,7 @@
 * Link to [lab](https://docs.google.com/document/d/1-u8_N5nHMSmyXe9ZNLX6zxYon4WXxQjeyp0wT7TuJeI/edit#heading=h.c7ng5qno9k1v)
 # Setting up boxes
 * IP, DNS records, Sudo user the whole nine yards
-* Controller(ip - .90) is Ubuntu and Ansible boxes(ips - .91&.920) are centos7
+* Controller(ip - .90) is Ubuntu and Ansible boxes(ips - .91&.92) are centos7
 * For ubuntu make sure you use _adduser_ and not _useradd_
 * Also link to configured netplan file []
 # Ansible
