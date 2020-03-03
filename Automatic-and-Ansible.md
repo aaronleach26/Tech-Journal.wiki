@@ -28,4 +28,4 @@
 * Execute the playbook with _ansible-playbook -i inventory.txt roles/prometheus.yml_
 * Open the firewall port 9090 on ansible01 and log into the webinterface at http://ansible01-aaron.aaron.local:9090
 # Windows
-* under construction
+* 
