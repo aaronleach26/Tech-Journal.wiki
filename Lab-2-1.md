@@ -10,9 +10,14 @@
 ## Commands to create VLANS on switch
 * `vlan database` to enter the vlan database
 * `vlan 100 name student` to create a vlan named student with eh number 100 
+* `interface range FastEthernet 0/x-y` to configure multiple ports at once
+* 
 
 ## Setting access and trunk ports on switch
-* 
+* Enter enable and config mode and select the interface
+* `switchport mode trunk` to switch from access port to a trunk port
 
 ## Configure interfaces in "ranges"
-* 
+* `ip routing` This turns on the multi-layering switches (only needs to be done on the layer 3 switch that is a vlan gateway)
+* Select an interface with `interface vlan 100`
+* `ip address 10.25.100.1 255.255.255.0` This will set the ip and netmask to the selected vlan interface
