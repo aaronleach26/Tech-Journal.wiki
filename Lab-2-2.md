@@ -1,11 +1,11 @@
-## Make note of the NMAP command you used for Host Discovery (Step 1) and want the parameters mean
+### NMAP command used for Host Discovery (Step 1) and want the parameters mean
 * text
 
-## Make note of -iL, -sV, -p, and -O parameters for future reference
+### -iL, -sV, -p, and -O parameters
 * text
 
-## List any troubleshooting issues you had
+### Troubleshooting
 * text
 
-## Also make note of fping use in prior lab
+### fping
 * text
