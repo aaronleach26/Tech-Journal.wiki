@@ -29,3 +29,4 @@
 * -l is username | -L is username file
 * -p is a password | -P is a password file
 * Ex: `hydra -l firstname.lastname -P passwordfile.txt ssh://192.168.4.246`
+* Good to use for ssh
