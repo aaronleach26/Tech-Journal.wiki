@@ -14,3 +14,12 @@
 * Select the interface for inside and then use `ip nat inside` and exit
 * Select the interface for outside and then use `ip nat outside` and exit
 * Then create a static rule with `ip nat inside source static [Private IP of system] [public IP of system]`
+
+### Example
+* `interface fastEthernet 0/0`
+* `ip nat inside`
+* `exit`
+* `interface serial 0/0/0`
+* `ip nat outside`
+* `exit`
+* `ip nat inside source static 10.0.0.2 50.0.0.1`
