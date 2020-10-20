@@ -5,4 +5,4 @@
 * Then `network [network address] [wildcard mask] area 0`
 * Do this for each subnet connected to the router
 * EX: `router ospf 1`
-`network 172.16.5.0 0.0.0.255 area 0`
+ then `network 172.16.5.0 0.0.0.255 area 0`
