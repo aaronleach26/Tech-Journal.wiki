@@ -1,6 +1,6 @@
 ## Configurations
 
-* [[Vyos 1 & 2]]
+* [[Vyos 1 and 2]]
 * [[Web01]]
 
 ## Reflection
