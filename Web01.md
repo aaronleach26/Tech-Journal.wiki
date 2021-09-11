@@ -4,7 +4,7 @@
 ## Google Authenticator
 ### Install Google Authenticator  
 `sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm`  
-`sudo yum install google-authenticator`  
+`sudo yum install google-authenticator -y`  
 `google-authenticator`  
 
 ### Prompts  
@@ -56,5 +56,14 @@ ChallengeResponseAuthentication yes
 `sudo systemctl restart sshd.service`  
 
 ## Apache Install
-* Install and start
-* Making Homepage
+### Install and start
+`sudo install httpd -y`
+`sudo systemctl start httpd'
+
+### Making Homepage
+`sudo vi /var/www/html/index.html`
+* design webpage in HTML how you see fit
+* Example:
+```
+Aaron's Web01
+```
