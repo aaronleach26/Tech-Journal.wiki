@@ -34,7 +34,7 @@ Do you want to enable rate-limiting (y/n) y
 ## SSH Configuration
 ### Edit /etc/pam.d/sshd  
 `sudo nano /etc/pam.d/sshd`  
-* Place in file
+* Add to end of file
 ```
 . . .
 # Used with polkit to reauthorize users in remote sessions
