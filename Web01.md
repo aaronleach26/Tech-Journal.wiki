@@ -6,6 +6,7 @@
 `sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm`  
 `sudo yum install google-authenticator`  
 `google-authenticator`  
+
 * Prompts  
 ```
 Do you want authentication tokens to be time-based (y/n) y  
