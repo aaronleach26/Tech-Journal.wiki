@@ -34,7 +34,9 @@ Do you want to enable rate-limiting (y/n) y
 ## SSH Configuration
 ### Edit /etc/pam.d/sshd  
 `sudo nano /etc/pam.d/sshd`  
-* Add to end of file
+* Add to end of file   
+'auth required pam_google_authenticator.so nullok'   
+* Example:
 ```
 . . .
 # Used with polkit to reauthorize users in remote sessions
