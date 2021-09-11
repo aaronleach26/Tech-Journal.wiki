@@ -57,12 +57,12 @@ ChallengeResponseAuthentication yes
 
 ## Apache Install
 ### Install and start
-`sudo install httpd -y`
+`sudo install httpd -y`  
 `sudo systemctl start httpd'
 
 ### Making Homepage
 `sudo vi /var/www/html/index.html`
-* design webpage in HTML how you see fit
+* Design webpage in HTML how you see fit
 * Example:
 ```
 Aaron's Web01
