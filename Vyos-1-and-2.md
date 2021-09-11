@@ -89,8 +89,8 @@ set high-availability vrrp group wangroup1 vrid '151'
 * Network Adapter 1 = SEC440-01-WAN
 * Network Adapter 2 = SEC440-01-LAN-aaron.leach
 ### Address
-* Eth0 = 10.0.17.11/24
-* Eth1 = 10.0.5.2/24
+* Eth0 = 10.0.17.71/24
+* Eth1 = 10.0.5.3/24
 
 ## Configuration
 ### Set Interface Address
