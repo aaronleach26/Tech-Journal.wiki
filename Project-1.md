@@ -1,3 +1,4 @@
-## start
+## Configurations
 
-* here
+* [[Vyos 1 & 2]]
+* [[Web01]]
