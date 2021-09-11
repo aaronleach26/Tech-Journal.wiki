@@ -1,5 +1,5 @@
 ## Networking
-* Interface ens192 = 10.0.5.100
+### Interface ens192 = 10.0.5.100
   
 ## Google Authenticator
 * Install Google Authenticator  
@@ -7,7 +7,7 @@
 `sudo yum install google-authenticator`  
 `google-authenticator`  
 
-* Prompts  
+### Prompts  
 ```
 Do you want authentication tokens to be time-based (y/n) y  
   
@@ -31,10 +31,29 @@ Do you want to enable rate-limiting (y/n) y
 ```  
 
 ## SSH Configuration
-* Edit /etc/pam.d/sshd
+### Edit /etc/pam.d/sshd  
+`sudo nano /etc/pam.d/sshd`  
+* Place in file
+```
+. . .
+# Used with polkit to reauthorize users in remote sessions
+-session   optional     pam_reauthorize.so prepare
+auth required pam_google_authenticator.so nullok
+```
 
-* Edit /etc/ssh/sshd_config
-* Restart SSH
+### Edit /etc/ssh/sshd_config  
+`sudo nano /etc/ssh/sshd_config`  
+* Place in file
+```
+. . .
+# Change to no to disable s/key passwords
+ChallengeResponseAuthentication yes
+#ChallengeResponseAuthentication no
+. . .
+```
+
+### Restart SSH  
+`sudo systemctl restart sshd.service`  
 
 ## Apache Install
 * Install and start
