@@ -168,5 +168,5 @@ set high-availability vrrp group wangroup1 vrid '151'
 ```
 
 # Configuration files
-* Vyos1
-* Vyos2
+* [Vyos1](https://github.com/aaronleach26/Tech-Journal/blob/master/SEC440/Week01/config1.txt)
+* [Vyos2](https://github.com/aaronleach26/Tech-Journal/blob/master/SEC440/Week01/config2.txt)
