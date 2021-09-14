@@ -14,7 +14,15 @@
 `sudo vi /etc/netplan/00-installer-config.yaml`
 * Change file to include static IPs
 ```
-
+network:
+  ethernets:
+    ens160:
+            addresses:
+                    - 10.0.6.12/24
+            gateway4: 10.0.6.1
+            nameservers:
+                    addresses: [10.0.6.1]
+  version: 2
 ```
 
 ## HA Proxy
