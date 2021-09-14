@@ -55,7 +55,7 @@ backend web-backend
 ### Install Keepalived
 `sudo apt install keepalived`
 
-## Edit Keepalived Configuration File
+### Edit Keepalived Configuration File
 * Keep in mind that you will need to create the file
 `sudo vi /etc/keepalived/keepalived.conf`
 * Add to file
