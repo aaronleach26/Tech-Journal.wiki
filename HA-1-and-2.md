@@ -8,10 +8,6 @@
 ### Address
 * 10.0.6.11/24
 
-## Configuration
-## Netplan
-* 
-
 ## HA Proxy
 ### Install haproxy
 * First update apt
