@@ -8,6 +8,15 @@
 ### Address
 * 10.0.6.11/24
 
+## Configuration
+### Netplan
+* Edit the Netplan config file
+`sudo vi /etc/netplan/00-installer-config.yaml`
+* Change file to include static IPs
+```
+
+```
+
 ## HA Proxy
 ### Install haproxy
 * First update apt
