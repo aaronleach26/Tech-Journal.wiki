@@ -65,5 +65,5 @@ set nat source rule 20 source address 10.0.6.0/24
 ```
 
 ## Configuration Files
-* Vyos 1
-* Vyos 2
+* [VyOS 1](https://github.com/aaronleach26/Tech-Journal/blob/master/SEC440/Week02/config1.txt)
+* [VyOS 2](https://github.com/aaronleach26/Tech-Journal/blob/master/SEC440/Week02/config3.txt)
