@@ -1,3 +1,5 @@
+# Web Application and Database Redundancy
+
 # Installing MySQL
 
 
