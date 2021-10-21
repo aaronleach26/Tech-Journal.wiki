@@ -4,7 +4,7 @@
 * Install MySQL server  
 `sudo apt install mysql-server`
 * Configure MySQL securely  
-'sudo mysql_secure_installation'
+`sudo mysql_secure_installation`
 * Repeat on the other servers
 
 ### Setting up Replication
@@ -150,7 +150,7 @@ CHANGE MASTER TO MASTER_USER='replication_user', MASTER_PASSWORD='EXAMPLE_PASSWO
 * Follow HA Box Redundancy section from [HA proxy lab](https://github.com/aaronleach26/Tech-Journal/wiki/HA-1-and-2) to set up keeplalive
 
 ## Installing Wordpress
-* Complete these following steps on both web servers
+* On your database boxes complete the following steps
 
 ### Create Wordpress database
 `CREATE DATABASE wordpress;`
@@ -162,6 +162,7 @@ FLUSH PRIVILEGES;
 * Exit MySQL
 
 ### Install Wordpress and PHP  
+* Complete the following steps on the web servers
 ```
 wget http://wordpress.org/latest.tar.gz
 tar xzvf latest.tar.gz
