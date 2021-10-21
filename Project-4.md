@@ -150,7 +150,63 @@ CHANGE MASTER TO MASTER_USER='replication_user', MASTER_PASSWORD='EXAMPLE_PASSWO
 * Follow HA Box Redundancy section from [HA proxy lab](https://github.com/aaronleach26/Tech-Journal/wiki/HA-1-and-2) to set up keeplalive
 
 ## Installing Wordpress
-* 
+* Complete these following steps on both web servers
+
+### Create Wordpress database
+`CREATE DATABASE wordpress;`
+* Grant privileges to replication user created in previous steps
+```
+GRANT ALL PRIVILEGES ON wordpress.* TO replication_user@%;
+FLUSH PRIVILEGES;
+```
+* Exit MySQL
+
+### Install Wordpress and PHP  
+```
+wget http://wordpress.org/latest.tar.gz
+tar xzvf latest.tar.gz
+```
+* Copy contents of Wordpress directory to /var/www/html
+`sudo cp wp-config-sample.php wp-config.php`
+* Grant ownership to Apache user and group
+`sudo chown -R apache:apache /var/www/html/*`
+
+* Change httpd configuration to allow /var/www/html overrides  
+* Edit the /var/www/html section of the /etc/httpd/conf/httpd.conf file  
+`AllowOverride None -> AllowOverride All`
+
+* Install and update PHP and Wordpress dependencies  
+```
+sudo yum install epel-release yum-utils
+
+sudo yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm
+
+yum-config-manager --enable remi-php73
+
+yum install php php-common php-opcache php-mcrypt php-cli php-gd php-curl php-mysqlnd
+```
+
+### Configure Wordpress
+* Edit /var/www/html/wp-config.php
+```
+/** The name of the database for WordPress */
+define('DB_NAME', 'wordpress');
+
+/** MySQL database username */
+define('DB_USER', 'replication_user');
+
+/** MySQL database password */
+define('DB_PASSWORD', 'password');
+```
+* Change 'password' to the password you set to your replication_user
+* Restart httpd
+
+### Configure SELinux to allow http comminucation with MySQL database
+```
+setsebool -P httpd_can_network_connect_db=1
+
+systemctl restart httpd
+```
 
 ## Reflection
 * [[Availability and Redundancy Security Reflection]]
