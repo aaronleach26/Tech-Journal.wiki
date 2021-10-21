@@ -61,11 +61,93 @@ START GROUP_REPLICATION;
 * Verify replication group members (You should only see the first server at this point)  
 `SELECT MEMBER_ID, MEMBER_HOST, MEMBER_STATE FROM performance_schema.replication_group_members;`
 
+### Configure Server 2
+* Edit sudo vim /etc/mysql/my.cnf
+* Add To end of file
+```
+[mysqld]
 
+server_id=2
+bind-address=0.0.0.0
+gtid_mode=ON 
+enforce_gtid_consistency=ON
+binlog_checksum=NONE
 
+plugin_load_add='group_replication.so'
+group_replication_single_primary_mode=OFF
+loose-group_replication_group_name="00000000-1111-2222-3333-444444444444"
+loose-group_replication_start_on_boot=OFF
+loose-group_replication_local_address= "server2_ip:33061"
+loose-group_replication_group_seeds="server1_ip:33061, server2_ip:33061, server3_ip:33061"
+loose-group_replication_bootstrap_group=OFF
+report_host=server2_ip
+```
+* Replace server1_ip, server2_ip, and server3_ip with IPs of given servers
+* Replace 00000000-1111-2222-3333-444444444444 with the UUID generated
+* Restart MySQL
 
-### Set virtual IP
-* 
+* Create replication user - Replace EXAMPLE_PASSWORD with your password  
+```
+SET SQL_LOG_BIN=0;
+CREATE USER 'replication_user'@'%' IDENTIFIED WITH mysql_native_password BY 'EXAMPLE_PASSWORD';
+GRANT REPLICATION SLAVE ON *.* TO 'replication_user'@'%';
+FLUSH PRIVILEGES;
+SET SQL_LOG_BIN=1;
+CHANGE MASTER TO MASTER_USER='replication_user', MASTER_PASSWORD='EXAMPLE_PASSWORD' FOR CHANNEL 'group_replication_recovery';
+```
+
+* Start Group Replication  
+`START GROUP_REPLICATION;`
+* Verify replication group members (You should only see the first and second server at this point)  
+`SELECT MEMBER_ID, MEMBER_HOST, MEMBER_STATE FROM performance_schema.replication_group_members;`
+
+### Configure Server 3
+* Edit sudo vim /etc/mysql/my.cnf
+* Add To end of file
+```
+[mysqld]
+
+server_id=3
+bind-address=0.0.0.0
+gtid_mode=ON 
+enforce_gtid_consistency=ON
+binlog_checksum=NONE
+
+plugin_load_add='group_replication.so'
+group_replication_single_primary_mode=OFF
+loose-group_replication_group_name="00000000-1111-2222-3333-444444444444"
+loose-group_replication_start_on_boot=OFF
+loose-group_replication_local_address= "server3_ip:33061"
+loose-group_replication_group_seeds="server1_ip:33061, server2_ip:33061, server3_ip:33061"
+loose-group_replication_bootstrap_group=OFF
+report_host=server3_ip
+```
+* Replace server1_ip, server2_ip, and server3_ip with IPs of given servers
+* Replace 00000000-1111-2222-3333-444444444444 with the UUID generated
+* Restart MySQL
+
+* Create replication user - Replace EXAMPLE_PASSWORD with your password  
+```
+SET SQL_LOG_BIN=0;
+CREATE USER 'replication_user'@'%' IDENTIFIED WITH mysql_native_password BY 'EXAMPLE_PASSWORD';
+GRANT REPLICATION SLAVE ON *.* TO 'replication_user'@'%';
+FLUSH PRIVILEGES;
+SET SQL_LOG_BIN=1;
+CHANGE MASTER TO MASTER_USER='replication_user', MASTER_PASSWORD='EXAMPLE_PASSWORD' FOR CHANNEL 'group_replication_recovery';
+```
+
+* Start Group Replication  
+`START GROUP_REPLICATION;`
+* Verify replication group members (You should all three servers)  
+`SELECT MEMBER_ID, MEMBER_HOST, MEMBER_STATE FROM performance_schema.replication_group_members;`
+* Database replication should now be working
+* Optional - Make test database con server 1 to verify redundancy  
+`CREATE DATABASE test_db;`
+* Verify on server 2 and 3  
+`SHOW DATABASES;`
+
+### Set Virtual IP
+* Follow HA Box Redundancy section from [HA proxy lab](https://github.com/aaronleach26/Tech-Journal/wiki/HA-1-and-2) to set up keeplalive
 
 ## Installing Wordpress
 * 
