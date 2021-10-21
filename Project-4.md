@@ -1,23 +1,23 @@
 # Web Application and Database Redundancy
 
 ## Installing MySQL
-* Install MySQL server
+* Install MySQL server  
 `sudo apt install mysql-server`
-* Configure MySQL securely
+* Configure MySQL securely  
 'sudo mysql_secure_installation'
 * Repeat on the other servers
 
 ### Setting up Replication
-* Log into MySQL
+* Log into MySQL  
 `sudo mysql -u root -p`
-* Generate UUID - Format should be "00000000-1111-2222-3333-444444444444"
+* Generate UUID - Format should be "00000000-1111-2222-3333-444444444444"  
 `SELECT UUID();`
 * Record UUID, it is needed later
 * Exit MySQL
 
-* Edit /etc/mysql/my.cnf file
+* Edit /etc/mysql/my.cnf file  
 `sudo vim /etc/mysql/my.cnf`
-* Add to end of file
+* Add to end of file  
 ```
 [mysqld]
 
@@ -42,7 +42,7 @@ report_host=server1_ip
 
 ### Create and Bootstrap Replication User
 * Log into MySQL
-* Create user - Replace EXAMPLE_PASSWORD with your password
+* Create user - Replace EXAMPLE_PASSWORD with your password  
 ```
 SET SQL_LOG_BIN=0;
 CREATE USER 'replication_user'@'%' IDENTIFIED WITH mysql_native_password BY 'EXAMPLE_PASSWORD';
@@ -51,14 +51,14 @@ FLUSH PRIVILEGES;
 SET SQL_LOG_BIN=1;
 CHANGE MASTER TO MASTER_USER='replication_user', MASTER_PASSWORD='EXAMPLE_PASSWORD' FOR CHANNEL 'group_replication_recovery';
 ```
-* Bootstrap Group Replication
+* Bootstrap Group Replication  
 ```
 SET GLOBAL group_replication_bootstrap_group=ON;
 START GROUP_REPLICATION;
 ```
-* Turn off group_replication_bootstrap_group
+* Turn off group_replication_bootstrap_group  
 `SET GLOBAL group_replication_bootstrap_group=OFF;`
-* Verify replication group members (You should only see the first server at this point)
+* Verify replication group members (You should only see the first server at this point)  
 `SELECT MEMBER_ID, MEMBER_HOST, MEMBER_STATE FROM performance_schema.replication_group_members;`
 
 
