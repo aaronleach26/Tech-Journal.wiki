@@ -21,16 +21,18 @@ set nat destination rule 15 translation address 10.0.6.100
 delete nat destination rule 15 description
 set nat destination rule 15 description "Port forward HTTP to Rocky"
 ```
-
+* commit and save configurations
 # Rocky
 * Use nmtui to network box
 * Install and start nginx  
 ```
-
+sudo yum install nginx
+sudo systemctl start nginx
 ```
 * Enable http traffic through firewall
 ```
-
+firewall-cmd --permanent --add-service=http
+firewall-cmd --reload
 ```
 
 
