@@ -13,11 +13,13 @@ ssh -i Desktop/aws-sec440-f21.pem ubuntu@ec2-3-88-197-168.compute-1.amazonaws.co
 # Wireguard VPN Installation
 * install Wireguard on both machines
 ``` sudo apt-get update
-sudo apt-get install wireguard ```
+sudo apt-get install wireguard 
+```
 * create keypair on both machines  
 ```sudo -i
 cd /etc/wireguard
-umask 077; wg genkey | tee privatekey | wg pubkey > publickey```
+umask 077; wg genkey | tee privatekey | wg pubkey > publickey
+```
 
 ## Configuration
 * 
