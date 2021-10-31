@@ -53,12 +53,36 @@ ip link set wg0 up
 `wg showconf wg0 | tee /etc/wireguard/wg0.conf`
 
 # Conectivity Tests
-## SSH from AWS to xubuntu-lan
+## SSH from AWS to xubuntu-lan  
+`ssh champuser@10.0.101.2`
 
 ## xubuntu-lan to aws-peer over an arbitrary port
+* On AWS-peer  
+```
+mkdir test
+cd test
+echo "test for port 8888" > index.html
+python3 -m http.server 8888
+```
+* On xubuntu-lan  
+```
+curl http://10.0.101.1:8888
+```
 
 ## aws to rocky via xubuntu-lan forwarding
 ### Configuration Requirements
+* Add 10.0.6.0/24 to AWS-peer wg0.conf AllowedIPs
+* Insert Post up and Post down  
+```
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE
+```
+* On xubuntu-lan turn on forwarding
+```
+sysctl -w net.ipv4.ip_forward=1
+sysctl -p
+```
+* curl 10.0.6.100 from AWS-peer
 
 # xubuntu-lan wg0.conf  
 ```
@@ -66,10 +90,8 @@ ip link set wg0 up
 ListenPort = 51900
 PrivateKey = [xubuntu-lan private key]
 Address = 10.0.101.2
-PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j
-ACCEPT; iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE
-PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j
-ACCEPT; iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o ens160 -j MASQUERADE
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o ens160 -j MASQUERADE
 [Peer]
 PublicKey = [AWS public key]
 AllowedIPs = 10.0.101.1/32
@@ -83,10 +105,8 @@ PersistentKeepAlive = 25
 ListenPort = 51900
 PrivateKey = [AWS-peer private key]
 Address = 10.0.101.1
-PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j
-ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
-PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j
-ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+PostUp = iptables -A FORWARD -i %i -j ACCEPT; iptables -A FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
 [Peer]
 PublicKey = [xubuntu-lan public key]
 AllowedIPs = 10.0.101.2/32, 10.0.6.0/24
