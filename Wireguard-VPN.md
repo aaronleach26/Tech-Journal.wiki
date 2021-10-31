@@ -48,6 +48,9 @@ ip link set wg0 up
 `wg set wg0 peer [INSERT KEY HERE] allowed-ips 10.0.101.1/32 endpoint ec2-54-221-11-26.compute-1.amazonaws.com:51900`
 
 ## Inbound Rules on AWS
+* Add rule to security group made with instance
+* Custom UDP
+* Port 51900
 
 ## Save Configurations on aws and xubuntu-lan  
 `wg showconf wg0 | tee /etc/wireguard/wg0.conf`
