@@ -115,3 +115,6 @@ PublicKey = [xubuntu-lan public key]
 AllowedIPs = 10.0.101.2/32, 10.0.6.0/24
 Endpoint = 10.0.5.6:51900
 ```
+
+## Other
+* [[Wireguard Reflection]]
