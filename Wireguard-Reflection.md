@@ -15,4 +15,4 @@
 * Demo Video
 
 ## Trials, Tribulations and Lessons Learned
-The basics of this lab were simple and now having completed the lab I fell good about this topic. The things I struggles wiht most were just minor errors. Typos in config files, using wrong IPs, and 
+The basics of this lab were simple and now having completed the lab I fell good about this topic. The things I struggles with most were just minor errors. Typos in config files, using wrong IPs, and other small mistakes. I was able to work through them with simple debugging or just coming back to the issue the next day wiht fresh eyes. I liked this project because it demonstrated a way to have an easy open source VPN on your servers.
