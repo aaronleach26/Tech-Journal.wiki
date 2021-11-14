@@ -29,8 +29,8 @@ apt install python3.8-venv
 ```
 * Use pip to install python package virtualenv  
 
-* Create and use virtual environment  
 `pip3 install virtualenvwrapper`
+* Create and use virtual environment  
 ```
 python3 -m venv venv
 source venv/bin/activate
