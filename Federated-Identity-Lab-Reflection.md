@@ -17,3 +17,4 @@
 * Tech journal and reflection
 
 ## Trials, Tribulations and Lessons Learned
+I liked this lab because of its use 
