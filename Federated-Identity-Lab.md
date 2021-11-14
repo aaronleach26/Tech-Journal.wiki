@@ -28,8 +28,9 @@ apt install python3-pip build-essential libffi-dev python3-dev python3-setuptool
 apt install python3.8-venv
 ```
 * Use pip to install python package virtualenv  
-`pip3 install virtualenvwrapper'
+
 * Create and use virtual environment  
+`pip3 install virtualenvwrapper`
 ```
 python3 -m venv venv
 source venv/bin/activate
