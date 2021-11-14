@@ -46,3 +46,6 @@ source venv/bin/activate
 * Set the homepage URL and callback URL to the public IP of the AWS instance
 * Repeat the following steps above
 * Make sure to use correct oauth creds in the creds.json file
+
+## Other Resources
+* [[Federated Identity Lab Reflection]]
