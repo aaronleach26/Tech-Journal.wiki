@@ -17,4 +17,4 @@
 * Tech journal and reflection
 
 ## Trials, Tribulations and Lessons Learned
-I liked this lab because of its use 
+I liked this lab because of its use of the oauth apps in Github. It showed another resource we had yet to learn and how to apply it locally and externally. I did not really have many issues with the lab besides the normal small errors like typos. 
