@@ -14,3 +14,5 @@
 # Adding AD and DNS functions
 
 # Remote Remote Desktop
+* Enable-PSRemoting
+* Control Panel
