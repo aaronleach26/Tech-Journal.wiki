@@ -10,11 +10,15 @@
 `$msiArgs = @("/i", "$pwd\WAC.msi", "/qn", "/L*v", "log.txt", "SME_PORT=6516", "SSL_CERTIFICATE_OPTION=generate")`
 `Start-Process msiexec.exe -Wait -ArgumentList $msiArgs`
 ## Firewall rules
-New-NetFirewallRule -DisplayName "Allow Windows Admin Center" -Direction Outbound -profile Domain -LocalPort 6516 -Protocol TCP -Action Allow
-* New-NetFirewallRule -DisplayName "Allow Windows Admin Center" -Direction Inbound -profile Domain -LocalPort 6516 -Protocol TCP -Action Allow
+* Add these rules to fs01
+`New-NetFirewallRule -DisplayName "Allow Windows Admin Center" -Direction Outbound -profile Domain -LocalPort 6516 -Protocol TCP -Action Allow`
+`New-NetFirewallRule -DisplayName "Allow Windows Admin Center" -Direction Inbound -profile Domain -LocalPort 6516 -Protocol TCP -Action Allow`
 
 # Adding AD and DNS functions
+* Go to settings -> extentions
+* Add AD and DNS extensions
+* Will be under mgmt01 section
 
 # Remote Remote Desktop
-* Enable-PSRemoting
-* Control Panel
+`Enable-PSRemoting`
+* Use Control Panel to turn Remote Admin on
